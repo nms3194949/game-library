@@ -15,7 +15,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname, M = req.method;
     try {
-      if (!p.startsWith('/api/') && !p.startsWith('/go/')) return env.ASSETS.fetch(req);
+      if (!/^\/(api|go|art)\//.test(p)) return env.ASSETS.fetch(req);
       if (M !== 'GET' && req.headers.get('origin') !== url.origin) return json({ error: 'origin' }, 403);
       // UI-only Preview: no production auth, session creation or game redirect.
       if (env.GAME_LIBRARY_UI_PREVIEW === '1') {
@@ -23,17 +23,22 @@ export default {
           return json({ error: '預覽環境設定錯誤' }, 503);
         }
         if (p === '/api/state' && M === 'GET') {
-          return json({ ok: true, preview: true, games: GAMES.map(({ id, name, kind, device, c, ink, art }) => ({ id, name, kind, device, c, ink, art, note: '介面展示模式，不連線正式遊戲或存檔。' })) });
+          return json({ ok: true, preview: true, games: GAMES.map(({ url, ...g }) => ({ ...g, note: '介面展示模式，不連線正式遊戲或存檔。' })) });
         }
+        if (p.startsWith('/art/') && M === 'GET') return env.ASSETS.fetch(req);
         return json({ error: '預覽模式不提供登入、存檔或遊戲連線' }, 403);
       }
       const o = await env.AUTH.get('auth.json'), auth = o ? await o.json() : null, ok = await authed(req, auth);
+      if (p.startsWith('/art/')) { // 封面會透露有哪些遊戲，登入後才給
+        if (!ok) return json({ error: 'login' }, 401);
+        const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set('cache-control', 'private, max-age=86400'); return new Response(r.body, { status: r.status, headers: h });
+      }
       if (p.startsWith('/go/')) {
         const id = p.slice(4); if (!ok) return go('/?next=' + encodeURIComponent(id));
         const g = GAMES.find(x => x.id === id); if (!g) return go('/'); if (!g.sso) return go(g.url);
         const exp = Date.now() + TICKET; return go(`${g.url}/api/sso?t=${exp}.${await hmac(auth.secret, `sso.${g.id}.${exp}`)}`);
       }
-      if (p === '/api/state' && M === 'GET') return json(ok ? { ok, games: GAMES.map(({ url, sso, ...g }) => g) } : { ok, salt: auth?.salt || null });
+      if (p === '/api/state' && M === 'GET') return json(ok ? { ok, games: GAMES.map(({ url, ...g }) => g) } : { ok, salt: auth?.salt || null });
       if (p === '/api/login' && M === 'POST') { // key 是瀏覽器算好的 PBKDF2(密碼, salt)，跟決戰王朝同一組
         const { success } = await env.LOGIN_LIMIT.limit({ key: req.headers.get('cf-connecting-ip') || 'local' }); if (!success) return json({ error: '嘗試太多次，請一分鐘後再試' }, 429);
         const b = await req.json().catch(() => null); if (!auth || !/^[0-9a-f]{64}$/.test(b?.key || '')) return json({ error: '登入資料不完整，請重新整理' }, 400);
