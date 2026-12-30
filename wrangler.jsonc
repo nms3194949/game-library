@@ -3,11 +3,17 @@
   "name": "game-library",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/go/*"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/go/*", "/art/*"] },
   // 只讀決戰王朝的 auth.json，所以兩邊是同一組密碼
   "r2_buckets": [{ "binding": "AUTH", "bucket_name": "dynasty-data" }],
   "ratelimits": [{ "name": "LOGIN_LIMIT", "namespace_id": "15922", "simple": { "limit": 10, "period": 60 } }],
   "routes": [{ "pattern": "game.momowinwin.com", "custom_domain": true }],
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  // Branch previews are UI-only and do not inherit production resources.
+  "previews": {
+    "vars": { "GAME_LIBRARY_UI_PREVIEW": "1" },
+    "r2_buckets": [],
+    "ratelimits": []
+  }
 }
