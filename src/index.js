@@ -17,6 +17,16 @@ export default {
     try {
       if (!p.startsWith('/api/') && !p.startsWith('/go/')) return env.ASSETS.fetch(req);
       if (M !== 'GET' && req.headers.get('origin') !== url.origin) return json({ error: 'origin' }, 403);
+      // UI-only Preview: no production auth, session creation or game redirect.
+      if (env.GAME_LIBRARY_UI_PREVIEW === '1') {
+        if (url.hostname === 'game.momowinwin.com' || env.AUTH || env.LOGIN_LIMIT) {
+          return json({ error: '預覽環境設定錯誤' }, 503);
+        }
+        if (p === '/api/state' && M === 'GET') {
+          return json({ ok: true, preview: true, games: GAMES.map(({ id, name, kind, device, c, ink, art }) => ({ id, name, kind, device, c, ink, art, note: '介面展示模式，不連線正式遊戲或存檔。' })) });
+        }
+        return json({ error: '預覽模式不提供登入、存檔或遊戲連線' }, 403);
+      }
       const o = await env.AUTH.get('auth.json'), auth = o ? await o.json() : null, ok = await authed(req, auth);
       if (p.startsWith('/go/')) {
         const id = p.slice(4); if (!ok) return go('/?next=' + encodeURIComponent(id));

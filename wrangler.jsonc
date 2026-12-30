@@ -9,5 +9,11 @@
   "ratelimits": [{ "name": "LOGIN_LIMIT", "namespace_id": "15922", "simple": { "limit": 10, "period": 60 } }],
   "routes": [{ "pattern": "game.momowinwin.com", "custom_domain": true }],
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  // Branch previews are UI-only and do not inherit production resources.
+  "previews": {
+    "vars": { "GAME_LIBRARY_UI_PREVIEW": "1" },
+    "r2_buckets": [],
+    "ratelimits": []
+  }
 }
