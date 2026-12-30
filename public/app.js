@@ -17,7 +17,7 @@ function pick(id) {
   const t = ls.get('lib-t-' + g.id); $('#last').textContent = t ? ago(t) : '這台裝置還沒玩過'; $('#start').onclick = () => { ls.set('lib-t-' + g.id, Date.now()); ls.set('lib-last', g.id); };
 }
 function shelf() {
-  const per = innerWidth < 700 ? 4 : 8, el = $('#shelf'); el.replaceChildren();
+  const per = innerWidth < 700 ? 5 : 8, el = $('#shelf'); el.replaceChildren();
   for (let i = 0; i < games.length; i += per) { const r = document.createElement('div'); r.className = 'row'; for (const g of games.slice(i, i + per)) {
     const b = document.createElement('button'); b.className = 'box'; b.dataset.id = g.id; b.setAttribute('aria-label', g.name); b.style.setProperty('--c', g.c); b.style.setProperty('--ink', g.ink);
     b.innerHTML = `<b aria-hidden="true"></b><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g.art}</svg>`; b.firstChild.textContent = g.name; b.onclick = () => pick(g.id); r.append(b); } el.append(r); }
