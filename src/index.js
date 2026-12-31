@@ -38,6 +38,10 @@ export default {
         const g = GAMES.find(x => x.id === id); if (!g) return go('/'); if (!g.sso) return go(g.url);
         const exp = Date.now() + TICKET; return go(`${g.url}/api/sso?t=${exp}.${await hmac(auth.secret, `sso.${g.id}.${exp}`)}`);
       }
+      if (p === '/api/ticket' && M === 'GET') { // 遊戲拿收到的通行票回來確認，就不必共用密鑰
+        const id = url.searchParams.get('g'), t = /^(\d{13})\.([0-9a-f]{64})$/.exec(url.searchParams.get('t') || ''), left = t ? +t[1] - Date.now() : 0;
+        return json({ ok: !!(auth && t && left > 0 && left <= TICKET && GAMES.some(x => x.id === id && x.sso) && same(t[2], await hmac(auth.secret, `sso.${id}.${t[1]}`))) });
+      }
       if (p === '/api/state' && M === 'GET') return json(ok ? { ok, games: GAMES.map(({ url, ...g }) => g) } : { ok, salt: auth?.salt || null });
       if (p === '/api/login' && M === 'POST') { // key 是瀏覽器算好的 PBKDF2(密碼, salt)，跟決戰王朝同一組
         const { success } = await env.LOGIN_LIMIT.limit({ key: req.headers.get('cf-connecting-ip') || 'local' }); if (!success) return json({ error: '嘗試太多次，請一分鐘後再試' }, 429);
