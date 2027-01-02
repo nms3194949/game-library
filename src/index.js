@@ -1,5 +1,6 @@
 // game.momowinwin.com：遊戲庫首頁。登入一次，私人遊戲用短效通行票帶過去
 import { GAMES } from './games.js';
+import { handleRetroApi } from './retro/routes.js';
 const YEAR = 31536000, TICKET = 60000, enc = new TextEncoder();
 const json = (v, s = 200, h = {}) => new Response(JSON.stringify(v), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
 const go = to => new Response(null, { status: 302, headers: { location: to, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
@@ -15,6 +16,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname, M = req.method;
     try {
+      if (/^\/retro\/[a-z0-9-]+$/.test(p)) return env.ASSETS.fetch(new Request(new URL('/retro/player.html', url), req));
       if (!/^\/(api|go|art)\//.test(p)) return env.ASSETS.fetch(req);
       if (M !== 'GET' && req.headers.get('origin') !== url.origin) return json({ error: 'origin' }, 403);
       // UI-only Preview: no production auth, session creation or game redirect.
@@ -26,16 +28,18 @@ export default {
           return json({ ok: true, preview: true, games: GAMES.map(({ url, ...g }) => ({ ...g, note: '介面展示模式，不連線正式遊戲或存檔。' })) });
         }
         if (p.startsWith('/art/') && M === 'GET') return env.ASSETS.fetch(req);
+        if (p.startsWith('/api/retro/')) return json({ error: '預覽模式不提供 ROM' }, 403);
         return json({ error: '預覽模式不提供登入、存檔或遊戲連線' }, 403);
       }
       const o = await env.AUTH.get('auth.json'), auth = o ? await o.json() : null, ok = await authed(req, auth);
+      if (p.startsWith('/api/retro/')) return handleRetroApi(req, env, ok);
       if (p.startsWith('/art/')) { // 封面會透露有哪些遊戲，登入後才給
         if (!ok) return json({ error: 'login' }, 401);
         const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set('cache-control', 'private, max-age=86400'); return new Response(r.body, { status: r.status, headers: h });
       }
       if (p.startsWith('/go/')) {
         const id = p.slice(4); if (!ok) return go('/?next=' + encodeURIComponent(id));
-        const g = GAMES.find(x => x.id === id); if (!g) return go('/'); if (!g.sso) return go(g.url);
+        const g = GAMES.find(x => x.id === id); if (!g) return go('/');if (g.retro) return go(g.url);  if (!g.sso) return go(g.url);
         const exp = Date.now() + TICKET; return go(`${g.url}/api/sso?t=${exp}.${await hmac(auth.secret, `sso.${g.id}.${exp}`)}`);
       }
       if (p === '/api/ticket' && M === 'GET') { // 遊戲拿收到的通行票回來確認，就不必共用密鑰
