@@ -16,3 +16,5 @@
 .game-card{flex:none;width:100%;scroll-snap-align:none}
 @media(max-width:1024px){.shelf{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.shelf{grid-template-columns:repeat(2,1fr);gap:16px 12px;padding:20px 2px 18px}.game-card{flex-basis:auto}}
+.pending-ribbon{position:absolute;top:8px;left:8px;background:#5a4a1a;color:#ffe9a8;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;z-index:2}
+
