@@ -54,14 +54,26 @@ function pollPads() {
       if (down !== !!padState[i]['ax' + name]) { padState[i]['ax' + name] = down; press(i + 1, name, down); }
   });
 }
-function frameLoop() {
+// 定速：NTSC 原版 60.0988 FPS。不可綁 requestAnimationFrame 刷新率
+//（120/144/160Hz 螢幕會變 2 倍速以上），用累積時間步進。
+const FRAME_MS = 1000 / 60.0988, MAX_STEPS = 4;
+let lastT = 0, accMs = 0;
+function frameLoop(t) {
   if (!running) return;
-  pollPads(); nes.frame(); raf = requestAnimationFrame(frameLoop);
+  raf = requestAnimationFrame(frameLoop);
+  if (!lastT) { lastT = t; return; }
+  accMs += Math.min(t - lastT, 250); lastT = t;
+  let steps = 0;
+  while (accMs >= FRAME_MS && steps < MAX_STEPS) {
+    pollPads(); nes.frame(); accMs -= FRAME_MS; steps++;
+  }
+  if (accMs >= FRAME_MS) accMs = 0; // 落後太多直接丟棄，不快轉追趕
 }
 function togglePause(force) {
   running = force === true ? false : !running;
   $('#pause').textContent = running ? '暫停' : '繼續';
-  if (running) { initAudio(); frameLoop(); } else cancelAnimationFrame(raf);
+  lastT = 0; accMs = 0;
+  if (running) { initAudio(); raf = requestAnimationFrame(frameLoop); } else cancelAnimationFrame(raf);
 }
 // IndexedDB 本機即時存檔（slot 1），metadata 含 core/rom 版本
 const idb = () => new Promise((res, rej) => { const r = indexedDB.open('momo-retro', 1); r.onupgradeneeded = () => r.result.createObjectStore('saves'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
@@ -103,13 +115,15 @@ $('#start').onclick = async () => {
     if (!r.ok) throw new Error('rom');
     const rom = new Uint8Array(await r.arrayBuffer());
     nes = new jsnes.NES({
+      // 音訊取樣率對齊 AudioContext，否則 48kHz 裝置播 44.1kHz 樣本會變調/斷續
+      sampleRate: AC ? AC.sampleRate : 44100,
       onFrame: fb => { for (let i = 0; i < 256 * 240; i++) buf32[i] = 0xff000000 | fb[i]; ctx2d.putImageData(img, 0, 0); },
       onAudioSample: (l, rgt) => { const next = (rHead + 1) & 16383; if (next !== rTail) { ringL[rHead] = l; ringR[rHead] = rgt; rHead = next; } },
     });
     nes.loadROM(rom);
     $('#overlay').hidden = true;
     for (const b of ['#pause', '#restart', '#save', '#load']) $(b).disabled = false;
-    running = true; frameLoop();
+    running = true; lastT = 0; accMs = 0; raf = requestAnimationFrame(frameLoop);
   } catch { started = false; $('#start').disabled = false; $('#msg').textContent = 'ROM 載入失敗，請重新整理再試。'; }
 };
 $('#pause').onclick = () => togglePause();
