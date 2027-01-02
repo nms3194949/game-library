@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-02T18:36:52+08:00",
+  "source": "game-library src/games.js（main 37e48003b7b671635f9d0214caed55da1bb3f067）+ 效能審查規格第1、8節（R0）+ 本機五款新遊戲 wrangler.jsonc/README/index.html",
+  "library": {
+    "repo": "nms3194949/game-library",
+    "branch": "main",
+    "domain": "game.momowinwin.com",
+    "commit": "37e48003b7b671635f9d0214caed55da1bb3f067",
+    "deployment": "Cloudflare Worker game-library（assets ./public，R2 dynasty-data auth）"
+  },
+  "notes": [
+    "無產品改動：本檔僅來源映射與未實測基線。",
+    "commit 為查證當下分支最新 commit，不保證等於 Cloudflare 實際部署版本；部署版本需到 Cloudflare Workers Builds 核對。",
+    "baseline 全 null = 未實測，非零、非已通過。",
+    "五款新遊戲 GitHub API 404，權限缺口見各款 gaps；不能由 404 推論 repo 不存在。"
+  ],
+  "games": [
+    {
+      "id": "dynasty",
+      "name": "決戰王朝",
+      "repo": "nms3194949/dynasty",
+      "branch": "main",
+      "root": "public/",
+      "domain": "dynasty.momowinwin.com",
+      "url": "https://dynasty.momowinwin.com",
+      "engine": "WASM x86 模擬器（Worker + OffscreenCanvas/WebGL，AudioWorklet）",
+      "deployment": "Cloudflare Worker（私人遊戲檔 R2）",
+      "commit": "7113c124bf84520d19fb124ab738bc4868a156c3",
+      "commitSource": "GitHub list_commits 2027-01-02 查證",
+      "gaps": [],
+      "baseline": {
+        "gameId": "dynasty",
+        "commit": "7113c124bf84520d19fb124ab738bc4868a156c3",
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    },
+    {
+      "id": "richman-original",
+      "name": "小燕子（原版測試）",
+      "repo": "nms3194949/Little-Swallow-Richman",
+      "branch": "original-test",
+      "root": "original/",
+      "domain": "richman-original.momowinwin.com",
+      "url": "https://richman-original.momowinwin.com",
+      "engine": "原版執行器（Worker + 最新畫面 mailbox/transfer buffer；main 重寫版已下架，勿用）",
+      "deployment": "Cloudflare Worker（私人遊戲檔 R2，串流預載）",
+      "commit": "64fc10a6c13b6178b44371162ba0c6c382f0d703",
+      "commitSource": "GitHub list_commits 2027-01-02 查證",
+      "gaps": [
+        "執行器底層引擎名稱/版本未在本批核對"
+      ],
+      "baseline": {
+        "gameId": "richman-original",
+        "commit": "64fc10a6c13b6178b44371162ba0c6c382f0d703",
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    },
+    {
+      "id": "richman3",
+      "name": "大富翁3",
+      "repo": "nms3194949/richman3",
+      "branch": "main",
+      "root": "public/",
+      "domain": "richman3.momowinwin.com",
+      "url": "https://richman3.momowinwin.com",
+      "engine": "DOSBox（emulators.dosboxWorker，Worker + AudioWorklet；非 remake.html 重寫版）",
+      "deployment": "Cloudflare Worker（私人遊戲檔 R2）",
+      "commit": "47a199da3d6a75b47c1f113f714810cd6e48c104",
+      "commitSource": "GitHub list_commits 2027-01-02 查證",
+      "gaps": [],
+      "baseline": {
+        "gameId": "richman3",
+        "commit": "47a199da3d6a75b47c1f113f714810cd6e48c104",
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    },
+    {
+      "id": "o2jam",
+      "name": "O2Jam",
+      "repo": "nms3194949/o2jam",
+      "branch": "main",
+      "root": "/",
+      "domain": "o2jam.momowinwin.com",
+      "url": "https://o2jam.momowinwin.com",
+      "engine": "原生 JS Canvas + WebAudio（AudioContext 時鐘，讀 OJN/OJM/BMS/DJMAX 譜面）",
+      "deployment": "Cloudflare（靜態站，曲庫 lib.momowinwin.com）",
+      "commit": "80d07083b08f436b7201e5bfe0e78b4e9c026378",
+      "commitSource": "GitHub list_commits 2027-01-02 查證",
+      "gaps": [
+        "部署方式未在本批以 wrangler 設定核對"
+      ],
+      "baseline": {
+        "gameId": "o2jam",
+        "commit": "80d07083b08f436b7201e5bfe0e78b4e9c026378",
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    },
+    {
+      "id": "mbattle",
+      "name": "M Battle",
+      "repo": "nms3194949/m-battle",
+      "branch": "main",
+      "root": "public/",
+      "domain": "battle.momowinwin.com",
+      "url": "https://battle.momowinwin.com",
+      "engine": "原生 JS Canvas + WebSocket（AI 對戰）",
+      "deployment": "Cloudflare Worker",
+      "commit": "908152e94dfea11f9adcd250b0c7360ed06ad942",
+      "commitSource": "GitHub list_commits 2027-01-02 查證",
+      "gaps": [],
+      "baseline": {
+        "gameId": "mbattle",
+        "commit": "908152e94dfea11f9adcd250b0c7360ed06ad942",
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    },
+    {
+      "id": "raiden2",
+      "name": "雷電2",
+      "repo": "nms3194949/raiden",
+      "branch": "main",
+      "root": "raiden2/player/",
+      "domain": "raiden2.momowinwin.com",
+      "url": "https://raiden2.momowinwin.com",
+      "engine": "原版執行器（Worker + OffscreenCanvas；舊 JS 重寫版僅備份，勿部署）",
+      "deployment": "Cloudflare Worker（私人遊戲檔 R2）",
+      "commit": "78985f6a3bce150990cabb0bdb308997dbc7feb3",
+      "commitSource": "GitHub list_commits 2027-01-02 查證",
+      "gaps": [
+        "執行器底層引擎名稱/版本未在本批核對"
+      ],
+      "baseline": {
+        "gameId": "raiden2",
+        "commit": "78985f6a3bce150990cabb0bdb308997dbc7feb3",
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    },
+    {
+      "id": "pinball",
+      "name": "Full Tilt! Pinball 三檯面",
+      "repo": "nms3194949/pinball",
+      "branch": "main",
+      "root": "public/ (+src/index.js)",
+      "domain": "pinball.momowinwin.com",
+      "url": "https://pinball.momowinwin.com",
+      "engine": "Boxedwine 26R2 ST-JIT + Wine 11.0 web root（原版 FULLTILT.EXE）",
+      "deployment": "Cloudflare Worker pinball + R2 dynasty-data pinball/assets/（本機 wrangler.jsonc 核對）",
+      "commit": null,
+      "commitSource": null,
+      "gaps": [
+        "GitHub API 404：repo 未授權 Muse GitHub App 或不存在，commit 未能查證",
+        "本機來源 workspace/pinball-game/original-deploy/repo/（非 git checkout）"
+      ],
+      "baseline": {
+        "gameId": "pinball",
+        "commit": null,
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    },
+    {
+      "id": "snoozleberg",
+      "name": "夢遊先生",
+      "repo": "nms3194949/snoozleberg",
+      "branch": "main",
+      "root": "public/ (+src/index.js)",
+      "domain": "snoozleberg.momowinwin.com",
+      "url": "https://snoozleberg.momowinwin.com",
+      "engine": "Ruffle v0.8.0 self-hosted（原 .swf，8 集）",
+      "deployment": "Cloudflare Worker snoozleberg + R2 dynasty-data snoozleberg/assets/（本機 wrangler.jsonc 核對）",
+      "commit": null,
+      "commitSource": null,
+      "gaps": [
+        "GitHub API 404：repo 名稱依 wrangler name 推定、未授權或不存在，commit 未能查證",
+        "本機來源 workspace/slime-games/deploy/repo/（非 git checkout）"
+      ],
+      "baseline": {
+        "gameId": "snoozleberg",
+        "commit": null,
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    },
+    {
+      "id": "nsshaft",
+      "name": "小朋友下樓梯",
+      "repo": "nms3194949/nsshaft",
+      "branch": "main",
+      "root": "public/ (+src/index.js)",
+      "domain": "nsshaft.momowinwin.com",
+      "url": "https://nsshaft.momowinwin.com",
+      "engine": "Boxedwine 26R2 (26.1.1) ST-JIT + Wine 11.0（原版 NSSHAFT.exe 1.3J）",
+      "deployment": "Cloudflare Worker nsshaft + R2 dynasty-data nsshaft/assets/（本機 wrangler.jsonc 核對）",
+      "commit": null,
+      "commitSource": null,
+      "gaps": [
+        "GitHub API 404：repo 名稱依 wrangler name 推定、未授權或不存在，commit 未能查證",
+        "本機來源 workspace/slime-games/nsshaft-deploy/repo/（非 git checkout）"
+      ],
+      "baseline": {
+        "gameId": "nsshaft",
+        "commit": null,
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    },
+    {
+      "id": "pikachu-volleyball",
+      "name": "皮卡丘打排球",
+      "repo": "nms3194949/pikachu-volleyball",
+      "branch": "main",
+      "root": "public/ (+src/index.js)",
+      "domain": "pikachu.momowinwin.com",
+      "url": "https://pikachu.momowinwin.com",
+      "engine": "Boxedwine + Wine 11.0 web root（原版 Picaball.exe v1.0.0.2）",
+      "deployment": "Cloudflare Worker pikachu-volleyball + R2 dynasty-data（本機 wrangler.jsonc 核對）",
+      "commit": null,
+      "commitSource": null,
+      "gaps": [
+        "GitHub API 404：repo 名稱依 wrangler name 推定、未授權或不存在，commit 未能查證",
+        "本機來源 workspace/pikachu-game/repo/（非 git checkout）；其 README 仍寫未部署，與 games.js/wrangler 現況不一致，待更新"
+      ],
+      "baseline": {
+        "gameId": "pikachu-volleyball",
+        "commit": null,
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    },
+    {
+      "id": "insaniquarium",
+      "name": "瘋狂水族箱 Deluxe",
+      "repo": "nms3194949/insaniquarium",
+      "branch": "main",
+      "root": "public/ (+src/index.js)",
+      "domain": "insaniquarium.momowinwin.com",
+      "url": "https://insaniquarium.momowinwin.com",
+      "engine": "Boxedwine + Wine（原版 Insaniquarium.exe，PopCap Framework）",
+      "deployment": "Cloudflare Worker insaniquarium + R2 dynasty-data（本機 wrangler.jsonc 核對）",
+      "commit": null,
+      "commitSource": null,
+      "gaps": [
+        "GitHub API 404：repo 名稱依 wrangler name 推定、未授權或不存在，commit 未能查證",
+        "本機來源 workspace/insaniquarium-game/repo/（非 git checkout）；其 README 仍寫未部署，與 games.js/wrangler 現況不一致，待更新"
+      ],
+      "baseline": {
+        "gameId": "insaniquarium",
+        "commit": null,
+        "device": null,
+        "scenario": null,
+        "durationSec": null,
+        "frameMs": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "over50Count": null
+        },
+        "inputToGameMs": {
+          "p95": null
+        },
+        "audioUnderruns": null,
+        "emulationSpeedRatio": null,
+        "bootMs": {
+          "auth": null,
+          "download": null,
+          "unpack": null,
+          "wasm": null,
+          "firstFrame": null,
+          "interactive": null
+        },
+        "memory": {
+          "method": "unavailable-not-measured",
+          "peakBytes": null
+        },
+        "saveRegression": "not-tested",
+        "notes": [
+          "未實測：基線欄位全 null，不代表零或已通過。"
+        ]
+      }
+    }
+  ]
+}
