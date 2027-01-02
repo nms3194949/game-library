@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow"><title>MOMO Retro Engine</title>
+<link rel="stylesheet" href="/retro/player.css"></head>
+<body>
+<header><a id="back" href="/">← 回遊戲庫</a><h1 id="title">載入中…</h1><span id="status" role="status"></span></header>
+<main id="stage">
+  <canvas id="screen" width="256" height="240"></canvas>
+  <div id="overlay"><p id="msg">正在確認遊戲狀態…</p>
+  <button id="start" hidden>▶ 開始遊戲</button></div>
+</main>
+<nav id="toolbar">
+  <button id="pause" disabled>暫停</button><button id="restart" disabled>重新開始</button>
+  <button id="save" disabled>即時存檔</button><button id="load" disabled>讀檔</button>
+  <label>音量 <input id="vol" type="range" min="0" max="100" value="80"></label>
+  <button id="mute">靜音</button><button id="full">全螢幕</button>
+</nav>
+<section id="touch" aria-label="觸控控制器">
+  <div class="dpad">
+    <button data-btn="UP">▲</button><button data-btn="LEFT">◀</button>
+    <button data-btn="RIGHT">▶</button><button data-btn="DOWN">▼</button>
+  </div>
+  <div class="sys"><button data-btn="SELECT">SELECT</button><button data-btn="START">START</button></div>
+  <div class="ab"><button data-btn="B">B</button><button data-btn="A">A</button></div>
+</section>
+<p class="hint">鍵盤：方向鍵移動、X＝A、Z＝B、Enter＝START、Shift＝SELECT。支援手把。</p>
+<script src="/retro/engine/jsnes-3.1.0.min.js"></script>
+<script src="/retro/player.js"></script>
+</body></html>
