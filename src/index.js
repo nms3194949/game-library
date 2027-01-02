@@ -16,7 +16,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname, M = req.method;
     try {
-      if (/^\/retro\/[a-z0-9-]+$/.test(p)) return env.ASSETS.fetch(new Request(new URL('/retro/player.html', url), req));
+      if (/^\/retro\/[a-z0-9-]+$/.test(p)) return env.ASSETS.fetch(new Request(new URL('/retro/player', url), req));
       if (!/^\/(api|go|art)\//.test(p)) return env.ASSETS.fetch(req);
       if (M !== 'GET' && req.headers.get('origin') !== url.origin) return json({ error: 'origin' }, 403);
       // UI-only Preview: no production auth, session creation or game redirect.
