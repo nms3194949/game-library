@@ -19,5 +19,6 @@ export const GAMES = [
   { id:'nsshaft', addedAt:'2027-01-02T04:45:00+08:00', save:'本機紀錄', name:'小朋友下樓梯', url:'https://nsshaft.momowinwin.com', sso:true, kind:'動作', device:'電腦、手機', note:'NS-SHAFT 原版，左右鍵下樓梯，首次載入較久。', c:'#24365e', ink:'#e8f0ff', art:'<rect width="200" height="300" fill="#24365e"/><path d="M0 70h70v14H0zM130 120h70v14h-70zM0 170h70v14H0zM130 220h70v14h-70z" fill="#8a5a33"/><circle cx="100" cy="52" r="14" fill="#f2c9a0"/><path d="M86 52a14 14 0 0 1 28 0z" fill="#3a2a1a"/><rect x="88" y="66" width="24" height="26" rx="6" fill="#d8453a"/><path d="M92 92l-8 20M108 92l10 18" stroke="#24365e" stroke-width="8" stroke-linecap="round"/>' },
 { id: 'pikachu-volleyball', addedAt: '2027-01-02T14:31:00+08:00', save: '本機紀錄', name: '皮卡丘打排球', url: 'https://pikachu.momowinwin.com', sso: true, kind: '休閒對戰', device:  '電腦、手機', note: '單人對 AI、同機雙人', c: '#f7d117', ink: '#1b2a4a' },
 { id: 'insaniquarium', addedAt: '2027-01-02T14:33:00+08:00', save: '本機紀錄', name: '瘋狂水族箱 Deluxe', url: 'https://insaniquarium.momowinwin.com', sso: true, kind: '休閒經營', device: '電腦、手機', note: '養魚收集金幣擊退外星人。', c: '#0a4a6b', art: `<rect width="200" height="300" fill="#0a4a6b"/><circle cx="100" cy="110" r="52" fill="#39b5d6"/><circle cx="82" 
+ cy="96" r="8" fill="#eafcff"/>` },
   
   ];
