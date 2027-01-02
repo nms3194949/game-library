@@ -40,6 +40,10 @@ export async function handleWineApi(req, env, ok) {
     return json({ ...g, rootUrl: `/api/wine/runtime/${g.runtime}/TinyCore15Wine11.0-web.zip`, boxedwineBase: `/api/wine/boxedwine/${g.build}/`, appUrl: `/api/wine/${g.id}/app.zip`, overlayUrl: g.overlayKey ? `/api/wine/${g.id}/overlay.zip` : null }); }
   m = /^\/api\/wine\/([a-z0-9-]+)\/(app|overlay)\.zip$/.exec(p);
   if (m) { const g = wineGame(m[1]); const key = g && (m[2] === 'app' ? g.appKey : g.overlayKey); if (!key) return json({ error: 'not found' }, 404);
+    // overlay 缺檔回空 zip（合法 zip、0 檔），不讓 player/Boxedwine 因 404 中斷啟動；app 缺檔仍 404。
+    if (m[2] === 'overlay' && !(await env.AUTH.head(key)))
+      return new Response(new Uint8Array([0x50,0x4b,0x05,0x06,...Array(18).fill(0)]),
+        { headers: { 'content-type': 'application/zip', 'content-length': '22', 'cache-control': 'private, no-store' } });
     return serveR2(env, key, req, 'private, no-store'); }
   return json({ error: 'not found' }, 404);
 }
