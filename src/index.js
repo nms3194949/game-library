@@ -1,6 +1,7 @@
 // game.momowinwin.com：遊戲庫首頁。登入一次，私人遊戲用短效通行票帶過去
 import { GAMES } from './games.js';
 import { handleRetroApi } from './retro/routes.js';
+import { handleWineApi } from './wine/routes.js';
 const YEAR = 31536000, TICKET = 60000, enc = new TextEncoder();
 const json = (v, s = 200, h = {}) => new Response(JSON.stringify(v), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
 const go = to => new Response(null, { status: 302, headers: { location: to, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
@@ -17,6 +18,7 @@ export default {
     const url = new URL(req.url), p = url.pathname, M = req.method;
     try {
       if (/^\/retro\/[a-z0-9-]+$/.test(p)) return env.ASSETS.fetch(new Request(new URL('/retro/player', url), req));
+      if (/^\/wine\/[a-z0-9-]+$/.test(p)) return env.ASSETS.fetch(new Request(new URL('/wine/player', url), req));
       if (!/^\/(api|go|art)\//.test(p)) return env.ASSETS.fetch(req);
       if (M !== 'GET' && req.headers.get('origin') !== url.origin) return json({ error: 'origin' }, 403);
       // UI-only Preview: no production auth, session creation or game redirect.
@@ -29,10 +31,12 @@ export default {
         }
         if (p.startsWith('/art/') && M === 'GET') return env.ASSETS.fetch(req);
         if (p.startsWith('/api/retro/')) return json({ error: '預覽模式不提供 ROM' }, 403);
+        if (p.startsWith('/api/wine/')) return json({ error: '預覽模式不提供 Wine runtime' }, 403);
         return json({ error: '預覽模式不提供登入、存檔或遊戲連線' }, 403);
       }
       const o = await env.AUTH.get('auth.json'), auth = o ? await o.json() : null, ok = await authed(req, auth);
       if (p.startsWith('/api/retro/')) return handleRetroApi(req, env, ok);
+      if (p.startsWith('/api/wine/')) return handleWineApi(req, env, ok);
       if (p.startsWith('/art/')) { // 封面會透露有哪些遊戲，登入後才給
         if (!ok) return json({ error: 'login' }, 401);
         const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set('cache-control', 'private, max-age=86400'); return new Response(r.body, { status: r.status, headers: h });
