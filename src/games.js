@@ -1,5 +1,6 @@
 // 遊戲清單。登入後才會送到瀏覽器。新增遊戲：照格式加一筆即可。
 // sso: true 代表這款是私人遊戲，會帶 60 秒有效的通行票過去（遊戲端要有 /api/sso）
+import { retroCards } from './retro/catalog.js';
 export const GAMES = [
   { id: 'dynasty', save: '雲端存檔', cover: '/art/dynasty.webp', name: '決戰王朝', url: 'https://dynasty.momowinwin.com', sso: true, kind: '即時戰略', device: '適合電腦，鍵盤加滑鼠', note: '雲端存檔，畫面旁可以開密技。', c: '#8e2f22', ink: '#f6e3bd',
     art: `<rect width="200" height="300" fill="#8e2f22"/><circle cx="140" cy="92" r="46" fill="#e0a546"/><path d="M0 190l38-46 30 30 46-62 40 52 46-34v170H0z" fill="#5d1c17"/><path d="M0 236h30v-14h14v14h20v-14h14v14h20v-14h14v14h20v-14h14v14h20v-14h14v14h20v64H0z" fill="#2b100e"/><path d="M58 224V84" stroke="#f6e3bd" stroke-width="5"/><path d="M61 88c22-12 36 10 60-2l-10 24 10 24c-24 12-38-10-60 2z" fill="#f6e3bd"/><path d="M88 262h24v38H88z" fill="#e0a546"/>` },
@@ -23,4 +24,5 @@ export const GAMES = [
   
   { id: 'skuld', save: '本機紀錄', cover: '/art/skuld.webp', name: '幸運女神打兔子', url: 'https://skuld.momowinwin.com', sso: true, kind: '敲擊動作', device: '電腦、手機', note: '詩寇蒂拿槌子敲巴克蟲，1997 原版在瀏覽器裡跑。', c: '#7a4a9e', ink: '#f6e8ff', isNew: true,
   art: `<rect width="200" height="300" fill="#7a4a9e"/><circle cx="100" cy="96" r="52" fill="#f6e8ff"/><circle cx="82" cy="88" r="7" fill="#33224a"/><circle cx="118" cy="88" r="7" fill="#33224a"/><path d="M84 116q16 12 32 0" stroke="#33224a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M58 62l-14-26M142 62l14-26" stroke="#f6e8ff" stroke-width="8" stroke-linecap="round"/><g transform="rotate(28 150 190)"><rect x="142" y="150" width="16" height="86" rx="7" fill="#c98a4b"/><rect x="118" y="118" width="64" height="42" rx="10" fill="#e0a546"/></g><ellipse cx="62" cy="252" rx="34" ry="24" fill="#fff"/><circle cx="50" cy="246" r="4" fill="#33224a"/><circle cx="74" cy="246" r="4" fill="#33224a"/>` },
-  ];
+  ...retroCards(),  
+];
