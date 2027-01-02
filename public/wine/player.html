@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MOMO Wine Engine</title><style>
+body{margin:0;background:#14100c;color:#f6e8ff;font-family:system-ui}main{max-width:960px;margin:auto;padding:16px}
+button{background:#7a4a9e;color:#fff;border:0;border-radius:8px;padding:10px 16px;margin:4px}
+#stage{aspect-ratio:4/3;background:#000;display:grid;place-items:center}iframe{width:100%;height:100%;border:0}
+progress{width:100%}</style></head><body><main>
+<a href="/" style="color:#ffd76a">← 回遊戲庫</a><h1 id="title">載入中…</h1>
+<div id="stage"><p id="status">讀取設定…</p></div>
+<progress id="bar" value="0" max="100"></progress><p id="cache">快取狀態：查詢中</p>
+<button id="redownload">重新下載執行環境</button><button id="clear">清除快取</button>
+<script>
+const id=location.pathname.split('/').pop();
+let sw=null;
+async function cacheStatus(){ if(!sw) return; sw.postMessage('wine-cache-status'); }
+navigator.serviceWorker?.register('/wine/sw.js').then(async r=>{ sw=r.active||r.installing||r.waiting; cacheStatus(); });
+navigator.serviceWorker?.addEventListener('message',e=>{ if(e.data?.type==='wine-cache-status')
+  document.querySelector('#cache').textContent=`快取：${e.data.files} 檔，約 ${(e.data.bytes/1048576).toFixed(1)} MB（命中時第二款遊戲不再下載 96.7 MB 環境）`;
+  if(e.data==='wine-cache-cleared') location.reload(); });
+document.querySelector('#clear').onclick=()=>sw?.postMessage('wine-clear-cache');
+document.querySelector('#redownload').onclick=()=>sw?.postMessage('wine-clear-cache');
+(async()=>{
+  const r=await fetch(`/api/wine/${id}/config`); if(!r.ok){document.querySelector('#status').textContent='未登入或找不到遊戲';return;}
+  const cfg=await r.json(); document.querySelector('#title').textContent=cfg.name;
+  document.querySelector('#status').textContent=`執行環境 ${cfg.runtime}（共用快取）・存檔 key ${cfg.storageKey}`;
+  // 啟動：以共用 boxedwine html 為 iframe，參數比照各遊戲既有 shell（root/app/overlay/storageKey）。
+  // 部署時把各遊戲 shell 的觸控/修改器/音樂模組依 catalog 掛上，勿改 storageKey。
+  const q=new URLSearchParams({root:cfg.rootUrl,app:cfg.appUrl,storageKey:cfg.storageKey,...(cfg.overlayUrl?{overlay:cfg.overlayUrl}:{}),...(cfg.p?{p:cfg.p}:{})});
+  const f=document.createElement('iframe'); f.allow='autoplay; fullscreen; gamepad';
+  f.src=`${cfg.boxedwineBase}boxedwine.html?${q}`;
+  document.querySelector('#stage').replaceChildren(f);
+  addEventListener('pagehide',()=>{f.src='about:blank';},{once:true}); // 切換/離開釋放程序與音訊
+})();
+</script></main></body></html>
